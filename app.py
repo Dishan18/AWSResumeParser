@@ -3,6 +3,10 @@ import boto3
 import uuid
 import os
 
+from parser.extract_text import extract_text
+from parser.parse_fields import parse
+
+s3 = boto3.client('s3')
 dynamodb = boto3.resource('dynamodb')
 table = dynamodb.Table(os.environ['TABLE_NAME'])
 
@@ -12,12 +16,17 @@ def lambda_handler(event, context):
         bucket = record['s3']['bucket']['name']
         key = record['s3']['object']['key']
 
-        print(f"Received file: {key} from {bucket}")
+        file_path = f"/tmp/{key.split('/')[-1]}"
+        s3.download_file(bucket, key, file_path)
+
+        text = extract_text(file_path)
+        parsed = parse(text)
 
         item = {
             "id": str(uuid.uuid4()),
             "file_name": key,
-            "status": "uploaded"
+            "status": "processed",
+            **parsed
         }
 
         table.put_item(Item=item)
