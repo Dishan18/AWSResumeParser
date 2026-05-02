@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+
+  ProcessResumeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: process-resume
+      CodeUri: .
+      Handler: app.lambda_handler
+      Runtime: python3.11
+      Timeout: 20
+      MemorySize: 256
+      Policies:
+        - AmazonS3ReadOnlyAccess
+        - AmazonDynamoDBFullAccess
+      Environment:
+        Variables:
+          TABLE_NAME: resumes
