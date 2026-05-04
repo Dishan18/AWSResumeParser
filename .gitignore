@@ -27,3 +27,8 @@ test.txt
 
 # Secrets
 *.env
+
+.env
+*.pdf
+*.txt
+.aws-sam/

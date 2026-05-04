@@ -17,5 +17,4 @@ def extract_text(file_path):
         return extract_pdf(file_path)
     elif file_path.endswith(".docx"):
         return extract_docx(file_path)
-    else:
-        return ""
+    return ""
